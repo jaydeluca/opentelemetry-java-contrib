@@ -7,6 +7,10 @@ For each component, place a `metadata.yaml` in the source directory. Use a YAML 
 the fields below. Keep values synchronized with the component's README, source, tests, and
 build configuration. Metadata describes the current checkout, not a specific released version.
 
+Run `./gradlew validateComponentMetadata` to check all metadata files against these rules; it also
+runs as part of `./gradlew check`. Besides the format, it verifies that `source_path`, `status`,
+`artifact`, and `min_java_version` agree with the file location, the root README, and the build.
+
 ## Fields
 
 | Field              | Required | Type             | Meaning                                                                                                                                         |
