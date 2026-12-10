@@ -4,12 +4,18 @@
 "aqua:grafana/flint" = "0.22.15"
 lychee = "0.24.2"
 rumdl = "0.3.11"
+"pipx:check-jsonschema" = "0.40.0"
 
 [env]
 FLINT_CONFIG_DIR = ".github/config"
 
+[tasks."lint:metadata"]
+description = "Validate component metadata.yaml files against docs/component-metadata.schema.json"
+run = "check-jsonschema --schemafile docs/component-metadata.schema.json $(git ls-files '*metadata.yaml')"
+
 [tasks."lint"]
 description = "Run all lints"
+depends = ["lint:metadata"]
 raw_args = true
 run = "flint run"
 

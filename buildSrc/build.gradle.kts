@@ -22,16 +22,6 @@ dependencies {
   implementation("com.gradle.develocity:com.gradle.develocity.gradle.plugin:4.6.1")
   implementation("me.champeau.gradle.japicmp:me.champeau.gradle.japicmp.gradle.plugin:0.4.6")
   implementation("com.google.auto.value:auto-value-annotations:1.11.1")
-  implementation("org.yaml:snakeyaml:2.7")
-
-  testImplementation(platform("org.junit:junit-bom:5.13.4"))
-  testImplementation("org.junit.jupiter:junit-jupiter")
-  testImplementation("org.assertj:assertj-core:3.27.7")
-  testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-tasks.test {
-  useJUnitPlatform()
 }
 
 spotless {
