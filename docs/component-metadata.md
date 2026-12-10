@@ -7,9 +7,10 @@ For each component, place a `metadata.yaml` in the source directory. Use a YAML 
 the fields below. Keep values synchronized with the component's README, source, tests, and
 build configuration. Metadata describes the current checkout, not a specific released version.
 
-[`component-metadata.schema.json`](component-metadata.schema.json) encodes the format below;
-`mise run lint` validates every `metadata.yaml` against it. The schema does not check values
-against the README or build (for example `source_path`, `status`, `artifact`, `min_java_version`).
+`./gradlew validateComponentMetadata` (part of `check`) validates every `metadata.yaml` against the
+format below, and against the Gradle project at `source_path`: `artifact`, `min_java_version`, and
+that `source_path` is the file's own project directory. It does not check `status`, `docs_url`, or
+values against the README or source.
 
 ## Fields
 
